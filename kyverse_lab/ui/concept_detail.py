@@ -12,6 +12,7 @@ from PySide6.QtCore import Signal, Qt
 from PySide6.QtGui import QFont
 
 from .theme import COLORS, STATUS_COLORS, STATUS_DOT_COLORS, STATUS_LABELS, STATUS_TEXT_COLORS
+from .code_editor import CodeEditor
 
 _BASE = Path(__file__).parent.parent
 _DATA = _BASE / "data"
@@ -308,31 +309,59 @@ class ConceptDetail(QWidget):
 
     def _make_code_card(self, ex_file: str | None) -> QFrame:
         card = _card()
-        card.setMinimumHeight(170)
+        card.setMinimumHeight(240)
+
         layout = QVBoxLayout(card)
         layout.setContentsMargins(14, 12, 14, 14)
         layout.setSpacing(8)
-        layout.addWidget(_sec_label("Example Code"))
 
-        code = self._load_code(ex_file)
-        code_box = QTextEdit()
-        code_box.setReadOnly(True)
-        code_box.setPlainText(code)
-        code_box.setFont(QFont("JetBrains Mono", 11))
-        code_box.setStyleSheet(f"""
-            QTextEdit {{
-                background: {COLORS['code_bg']};
-                color: {COLORS['accent_light']};
+        # ── header row: title + save button ───────────────────
+        header_row = QHBoxLayout()
+        header_row.addWidget(_sec_label("Example Code"))
+        header_row.addStretch()
+
+        save_btn = QPushButton("Save")
+        save_btn.setFixedHeight(20)
+        save_btn.setEnabled(bool(ex_file))
+        save_btn.setStyleSheet(f"""
+            QPushButton {{
+                background: transparent;
+                color: {COLORS['accent'] if ex_file else COLORS['text_muted']};
                 border: none;
-                border-radius: 6px;
-                padding: 8px;
-                font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
                 font-size: 11px;
-                selection-background-color: {COLORS['accent_dim']};
+                padding: 0;
             }}
+            QPushButton:hover {{ color: {COLORS['accent_light']}; }}
+            QPushButton:disabled {{ color: {COLORS['text_muted']}; }}
         """)
-        layout.addWidget(code_box)
+        header_row.addWidget(save_btn)
+        layout.addLayout(header_row)
+
+        # ── code editor ────────────────────────────────────────
+        editor = CodeEditor()
+        editor.setPlainText(self._load_code(ex_file))
+
+        # Wrap in a rounded container so the card's border-radius clips it
+        editor.setStyleSheet(editor.styleSheet() + """
+            QPlainTextEdit { border-radius: 6px; }
+        """)
+
+        if save_btn.isEnabled():
+            save_btn.clicked.connect(
+                lambda: self._save_code(ex_file, editor.toPlainText())
+            )
+
+        layout.addWidget(editor)
         return card
+
+    def _save_code(self, ex_file: str, text: str):
+        path = _EXAMPLES / ex_file
+        try:
+            path.write_text(text)
+            # Brief visual confirmation
+            pass
+        except Exception as e:
+            QMessageBox.warning(self, "Save failed", str(e))
 
     def _make_run_card(self, ex_file: str | None) -> QFrame:
         card = _card()
