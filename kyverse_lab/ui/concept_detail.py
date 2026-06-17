@@ -198,7 +198,10 @@ class ConceptDetail(QWidget):
         t_row = QHBoxLayout()
         t_row.setSpacing(10)
         icon_lbl = QLabel(concept.get("icon", "◈"))
-        icon_lbl.setStyleSheet(f"font-size: 26px; color: {COLORS['accent']}; background: transparent;")
+        icon_lbl.setStyleSheet(
+            f"font-size: 20px; color: {COLORS['accent']}; background: transparent;"
+            "font-family: 'Menlo', 'Monaco', 'Consolas', monospace;"
+        )
         t_row.addWidget(icon_lbl)
         title_lbl = QLabel(concept["title"])
         title_lbl.setStyleSheet(f"font-size: 22px; font-weight: 700; color: {COLORS['text_primary']};")
