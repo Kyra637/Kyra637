@@ -58,7 +58,7 @@ def app_stylesheet() -> str:
     QMainWindow, QWidget {{
         background-color: {c['bg_primary']};
         color: {c['text_primary']};
-        font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+        font-family: 'Menlo', 'Monaco', 'JetBrains Mono', 'Fira Code', Consolas, monospace;
         font-size: 13px;
         border: none;
         outline: none;

@@ -21,6 +21,7 @@ class _NavBtn(QPushButton):
         self._set_active(False)
 
     def _set_active(self, active: bool):
+        _ff = "font-family: 'Inter', 'Segoe UI', Arial, sans-serif;"
         if active:
             self.setStyleSheet(f"""
                 QPushButton {{
@@ -32,6 +33,7 @@ class _NavBtn(QPushButton):
                     font-weight: 600;
                     text-align: left;
                     padding-left: 12px;
+                    {_ff}
                 }}
             """)
         else:
@@ -44,6 +46,7 @@ class _NavBtn(QPushButton):
                     font-size: 13px;
                     text-align: left;
                     padding-left: 12px;
+                    {_ff}
                 }}
                 QPushButton:hover {{
                     background: {COLORS['bg_card']};
@@ -58,7 +61,7 @@ class Sidebar(QWidget):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setFixedWidth(164)
-        self.setStyleSheet(f"QWidget {{ background: {COLORS['bg_sidebar']}; }}")
+        self.setStyleSheet(f"QWidget {{ background: {COLORS['bg_sidebar']}; font-family: 'Inter', 'Segoe UI', Arial, sans-serif; }}")
         self._buttons: dict[str, _NavBtn] = {}
         self._setup_ui()
 
