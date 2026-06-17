@@ -1,0 +1,158 @@
+{
+  "concepts": [
+    {
+      "id": "main_py",
+      "title": "main.py",
+      "category": "Fundamentals",
+      "icon": "▶",
+      "explanation": "main.py is the entry point of your app — the file Python runs first when you launch your program. It creates a QApplication (which manages the event loop) and calls app.exec() to start listening for events. Without it, nothing runs.",
+      "mental_map": "python main.py\n  → QApplication(sys.argv)\n  → MainWindow().show()\n  → app.exec()  ← event loop starts here",
+      "example_file": "qapplication_window.py",
+      "kyverse_usage": "kyverse/main.py is the script you run with `python main.py` to launch the whole app. It creates the QApplication and shows the MainWindow.",
+      "tags": ["entry-point", "startup"]
+    },
+    {
+      "id": "def",
+      "title": "def",
+      "category": "Fundamentals",
+      "icon": "⚙",
+      "explanation": "def defines a function or method in Python. In PySide6 you use def constantly — for slot methods (handlers connected to signals), setup helpers like _init_ui(), and utility functions like load_data(). Every widget class is full of def methods.",
+      "mental_map": "def method_name(self, arg1, arg2):\n    # body here\n    return result",
+      "example_file": null,
+      "kyverse_usage": "Used everywhere: def save_entry(), def load_data(), def _setup_ui(), def on_button_clicked().",
+      "tags": ["python-basics"]
+    },
+    {
+      "id": "init",
+      "title": "__init__",
+      "category": "Fundamentals",
+      "icon": "🏗",
+      "explanation": "__init__ is Python's constructor. It runs automatically when you create a new instance of a class. In PySide6 widgets you always call super().__init__(parent) first so Qt can set up the C++ object, then do your own setup below that.",
+      "mental_map": "class MyWidget(QWidget):\n    def __init__(self, parent=None):\n        super().__init__(parent)  # Qt setup\n        self.value = 0           # your setup",
+      "example_file": null,
+      "kyverse_usage": "Every widget class in Kyverse has __init__ to wire up layouts, connect signals, and set initial state.",
+      "tags": ["python-basics", "classes"]
+    },
+    {
+      "id": "qapplication",
+      "title": "QApplication",
+      "category": "Fundamentals",
+      "icon": "🚀",
+      "explanation": "QApplication is the core of every PySide6 app. There must be exactly one. It manages the event loop, handles system resources, and owns all top-level windows. You create it before anything else, pass sys.argv, then call exec() at the end to start the event loop.",
+      "mental_map": "app = QApplication(sys.argv)\n# ... create windows ...\nsys.exit(app.exec())",
+      "example_file": "qapplication_window.py",
+      "kyverse_usage": "Created in main.py as the first thing, before any window is shown. Kyverse wouldn't start without it.",
+      "tags": ["core", "startup"]
+    },
+    {
+      "id": "main_window",
+      "title": "MainWindow",
+      "category": "Fundamentals",
+      "icon": "🪟",
+      "explanation": "QMainWindow is a special window class that comes with a menu bar, toolbar, status bar, and a central widget area baked in. You subclass it for your app's main window and call setCentralWidget() to put your content inside it.",
+      "mental_map": "class MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.setCentralWidget(my_widget)",
+      "example_file": "qapplication_window.py",
+      "kyverse_usage": "Kyverse's MainWindow holds the left navigation sidebar and a QStackedWidget that switches between pages.",
+      "tags": ["core", "windows"]
+    },
+    {
+      "id": "signals_slots",
+      "title": "Signals & Slots",
+      "category": "Fundamentals",
+      "icon": "⚡",
+      "explanation": "Signals are notifications that something happened (button clicked, text changed). Slots are functions that respond to those signals. You connect them with signal.connect(slot_function). This is PySide6's event system — it lets widgets talk to each other without tight coupling.",
+      "mental_map": "button.clicked          ← signal\n  .connect(on_click)   ← wiring\n\ndef on_click(self):    ← slot\n    do_something()",
+      "example_file": "signals_counter.py",
+      "kyverse_usage": "Used to connect save buttons to save functions, input changes to validation, and sidebar clicks to page switches.",
+      "tags": ["core", "events"]
+    },
+    {
+      "id": "widgets_windows",
+      "title": "Widgets & Windows",
+      "category": "Fundamentals",
+      "icon": "🧩",
+      "explanation": "Everything visible in PySide6 is a widget — buttons, labels, text inputs, containers, and even windows themselves. Widgets live in a parent-child tree. A parent widget contains and clips its children. Top-level widgets (no parent) become windows.",
+      "mental_map": "QWidget (parent/container)\n  └── QLabel\n  └── QPushButton\n  └── QWidget (nested container)\n        └── QLineEdit",
+      "example_file": "qapplication_window.py",
+      "kyverse_usage": "Every visible element in Kyverse — the input area, sidebar, cards, buttons — is a widget subclass.",
+      "tags": ["ui", "basics"]
+    },
+    {
+      "id": "layouts_nesting",
+      "title": "Layouts & Nesting",
+      "category": "Fundamentals",
+      "icon": "📐",
+      "explanation": "Layouts automatically position and resize widgets. QHBoxLayout arranges left-to-right, QVBoxLayout top-to-bottom, QGridLayout in a grid. You nest layouts inside each other to build complex UIs. Always use layouts instead of fixed pixel positions — they handle window resizing.",
+      "mental_map": "QVBoxLayout\n  addWidget(header)\n  addLayout(\n    QHBoxLayout\n      addWidget(left_panel)\n      addWidget(right_panel)\n  )\n  addStretch()",
+      "example_file": "layouts_nesting.py",
+      "kyverse_usage": "Every Kyverse page uses nested HBox/VBox layouts to position its panels, cards, and buttons.",
+      "tags": ["ui", "layout"]
+    },
+    {
+      "id": "styling_qss",
+      "title": "Styling & QSS",
+      "category": "Fundamentals",
+      "icon": "🎨",
+      "explanation": "QSS (Qt Style Sheets) style widgets like CSS — set backgrounds, colors, fonts, borders, border-radius, and more. Apply globally with app.setStyleSheet() or per-widget with widget.setStyleSheet(). You can target by class name, object name (#id), or state (:hover, :pressed).",
+      "mental_map": "QPushButton {\n  background: #7c5ff7;\n  border-radius: 8px;\n  color: white;\n}\nQPushButton:hover {\n  background: #9b7dff;\n}",
+      "example_file": "styling_qss.py",
+      "kyverse_usage": "Kyverse's entire dark purple theme is driven by a global QSS stylesheet applied to the QApplication.",
+      "tags": ["ui", "styling"]
+    },
+    {
+      "id": "python_sqlite",
+      "title": "Python ↔ SQLite",
+      "category": "Data",
+      "icon": "🗄",
+      "explanation": "Python's built-in sqlite3 module lets you create and query a local .db file with no server needed. Connect to a file, get a cursor, run SQL commands, and commit to save. Great for structured persistent data in a desktop app.",
+      "mental_map": "conn = sqlite3.connect('app.db')\ncursor = conn.cursor()\ncursor.execute('INSERT INTO ...')\nconn.commit()\nconn.close()",
+      "example_file": null,
+      "kyverse_usage": "Kyverse stores journal entries, tags, and node data in a local SQLite database file.",
+      "tags": ["data", "persistence"]
+    },
+    {
+      "id": "models_views",
+      "title": "Models & Views",
+      "category": "Data",
+      "icon": "📊",
+      "explanation": "Qt's Model/View pattern separates data storage (the model) from how it's displayed (the view). The model holds the data; the view renders rows from it. Changes to the model automatically update the view. Used for lists, tables, and tree structures.",
+      "mental_map": "Model (data)       View (display)\n─────────────      ──────────────\ndata() method  →   QListView\nrowCount()     →   renders rows\nsetData()      →   updates display",
+      "example_file": null,
+      "kyverse_usage": "Kyverse's entry list or tag list could use a custom QAbstractListModel feeding a QListView.",
+      "tags": ["data", "architecture"]
+    },
+    {
+      "id": "daily_page_input",
+      "title": "Daily Page Input",
+      "category": "Kyverse Pieces",
+      "icon": "📝",
+      "explanation": "The Daily Page is Kyverse's main input area — a large QTextEdit where you write your daily entry. It's styled to feel like a cozy journal page. The text is read with .toPlainText() and saved to the database when you press save.",
+      "mental_map": "QTextEdit (styled)\n  .toPlainText()  → get content\n  .setPlainText() → load content\n  textChanged     → signal for autosave",
+      "example_file": null,
+      "kyverse_usage": "This IS the core Kyverse feature — the big daily writing area you see on the home page.",
+      "tags": ["kyverse", "input"]
+    },
+    {
+      "id": "capture_save_flow",
+      "title": "Capture → Save Flow",
+      "category": "Kyverse Pieces",
+      "icon": "💾",
+      "explanation": "The capture-save flow is the chain of events when you save something: input widget signals change → slot validates data → writes to DB → updates UI to confirm. This signal-driven chain is the core interaction loop of Kyverse.",
+      "mental_map": "user types\n  → save button.clicked\n  → on_save()\n    → validate input\n    → db.execute(INSERT)\n    → flash success message\n    → update entry list",
+      "example_file": null,
+      "kyverse_usage": "Every save action in Kyverse follows this capture-validate-persist-confirm pattern.",
+      "tags": ["kyverse", "flow"]
+    },
+    {
+      "id": "nodes_connections",
+      "title": "Nodes & Connections",
+      "category": "Kyverse Pieces",
+      "icon": "🔗",
+      "explanation": "The Nodes & Connections view is a graph where ideas are circles connected by lines. In Qt this uses QGraphicsScene (a 2D canvas) + QGraphicsView (the viewport into it). Add QGraphicsEllipseItem for nodes and QGraphicsLineItem for edges. Items are draggable and selectable.",
+      "mental_map": "QGraphicsScene\n  addItem(QGraphicsEllipseItem)  ← node\n  addItem(QGraphicsLineItem)     ← edge\n  ↑\nQGraphicsView\n  .setScene(scene)  ← displays it",
+      "example_file": null,
+      "kyverse_usage": "The node graph view in Kyverse for visually mapping connections between captured ideas.",
+      "tags": ["kyverse", "graph"]
+    }
+  ]
+}
